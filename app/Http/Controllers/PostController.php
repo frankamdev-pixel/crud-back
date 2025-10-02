@@ -48,7 +48,13 @@ class PostController extends Controller
      */
     public function show(string $id)
     {
-        $
+        $post = Post::find($id);
+
+        return response()->json([
+          "id" => $post->id,
+          "body" => $post->body,
+          "avis" => $post->avis
+        ]);
     }
 
     /**
@@ -64,7 +70,20 @@ class PostController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $post = Post::find($id);
+
+        $post->update([
+          'title' => $request->title,
+          'body' => $request->body,
+          'avis' => $request->avis,
+        ]);
+
+        return response()->json([
+          'id' => $post->id,
+          'title' => $post->title,
+          'body' => $post->body,
+          'avis' => $post->avis
+        ]);
     }
 
     /**
@@ -72,6 +91,8 @@ class PostController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $post = Post::destroy($id);
+
+        return response()->json(['messagae' => 'poste supprime avec succes']);
     }
 }
