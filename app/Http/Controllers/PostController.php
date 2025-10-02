@@ -31,6 +31,7 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
+
         $post = Post::create([
           'title' => $request->title,
           'body' => $request->body,
